@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「FXをやる資格」認定講座 公式トレードルール＆ジャーナル帳</title>
+  <style>
+    :root {
+      --navy: #13294b;
+      --navy-dark: #0d1d36;
+      --navy-light: #eef3f9;
+      --gold: #b08432;
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 16px;
+      border-bottom: 4px solid var(--gold);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.42rem;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: #dbe6f5;
+    }
+
+    .toolbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .btn {
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover { background: var(--navy-dark); }
+    .btn-sec { background: #ffffff; color: var(--navy); }
+    .btn-sec:hover { background: var(--navy-light); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #ffffff; }
+    .btn-danger { background: #ffffff; border-color: #ef4444; color: #b91c1c; }
+    .btn-danger:hover { background: var(--danger-bg); }
+    .btn-sm { padding: 6px 11px; font-size: 13.5px; }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--ok-text);
+      font-weight: 700;
+      align-self: center;
+      margin-left: 6px;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 20px auto 64px;
+      padding: 0 16px;
+    }
+
+    .sec-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sec-btn {
+      flex: 1 1 140px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .sec-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: var(--navy);
+      border-left: 5px solid var(--navy);
+      padding-left: 11px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      font-size: 15.5px;
+      padding: 9px 11px;
+      border: 1.8px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .field textarea { min-height: 74px; resize: vertical; }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chk-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .chk-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      background: var(--navy-light);
+    }
+
+    .kpi .lbl { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .kpi .val { font-size: 1.28rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+    .row-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+
+    .row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rule-cards-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .rule-card-sheet {
+      border: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 18px;
+      background: #ffffff;
+    }
+
+    .rule-card-sheet h3 {
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+      color: var(--navy);
+      font-size: 1.08rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .rule-line {
+      margin-bottom: 7px;
+      font-size: 0.92rem;
+    }
+
+    .rule-line strong { color: var(--navy); }
+
+    .print-only-title { display: none; }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5pt; }
+      header, .toolbar, .sec-nav, .no-print, footer { display: none !important; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .section-panel { display: block !important; page-break-inside: avoid; }
+      .card { border: 1px solid #94a3b8; box-shadow: none; margin-bottom: 12px; padding: 14px; }
+      .print-only-title { display: block; font-size: 16pt; font-weight: 800; color: var(--navy); margin-bottom: 10px; border-bottom: 2px solid var(--navy); padding-bottom: 4px; }
+
+      body.print-card-only .section-panel:not(#sec6) { display: none !important; }
+      body.print-card-only #sec6 .card > *:not(.rule-cards-wrap) { display: none !important; }
+      body.print-card-only .rule-cards-wrap { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>「FXをやる資格」認定講座 公式トレードルール＆ジャーナル帳</h1>
+    <p>マイ3軸ルール設計・資金管理上限・事前計画と取引記録の保存・デスク掲示用カード印刷（ブラウザ自動保存）</p>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="btn" id="btn-print-all">🖨️ ノート全体を印刷 / PDF保存</button>
+    <button type="button" class="btn btn-gold" id="btn-print-card">🪪 トレード前ルールカードだけ印刷</button>
+    <button type="button" class="btn btn-sec" id="btn-export-json">💾 バックアップ保存（JSON）</button>
+    <button type="button" class="btn btn-sec" id="btn-import-json">📂 バックアップ読込</button>
+    <input type="file" id="import-file" accept=".json" style="display:none;">
+    <button type="button" class="btn btn-danger" id="btn-clear-all">🗑️ すべて消去</button>
+    <span id="save-status" class="save-status">自動保存有効</span>
+  </div>
+
+  <main>
+    <div class="print-only-title">「FXをやる資格」認定講座 公式トレードルール＆ジャーナル帳</div>
+
+    <nav class="sec-nav" aria-label="セクション切替">
+      <button type="button" class="sec-btn active" data-sec="sec1">1. 口座・資金上限</button>
+      <button type="button" class="sec-btn" data-sec="sec2">2. マイ3軸ルール</button>
+      <button type="button" class="sec-btn" data-sec="sec3">3. 時間帯・回避設定</button>
+      <button type="button" class="sec-btn" data-sec="sec4">4. トレードジャーナル</button>
+      <button type="button" class="sec-btn" data-sec="sec5">5. 定期見直し・税務</button>
+      <button type="button" class="sec-btn" data-sec="sec6">6. 絶対ルールカード</button>
+    </nav>
+
+    <!-- SEC 1 -->
+    <section id="sec1" class="section-panel active">
+      <div class="card">
+        <h2>1. 口座安全性・余剰資金・リスク上限プロフィール</h2>
+        <div class="form-grid">
+          <div class="field"><label for="f-trader-name">トレーダー名（任意）</label><input type="text" id="f-trader-name" data-key="traderName" placeholder="例：山田 太郎"></div>
+          <div class="field"><label for="f-broker-name">利用中の国内登録FX業者名</label><input type="text" id="f-broker-name" data-key="brokerName" placeholder="金融庁登録を確認した業者名"></div>
+          <div class="field"><label for="f-fsa-date">金融庁登録・信託保全・自己資本規制比率の確認日</label><input type="date" id="f-fsa-date" data-key="fsaDate"></div>
+          <div class="field"><label for="f-capital-ratio">自己資本規制比率（120%を大きく上回るか）</label><input type="text" id="f-capital-ratio" data-key="capitalRatio" placeholder="例：450%"></div>
+          <div class="field"><label for="f-lc-level">業者のロスカット基準</label>
+            <select id="f-lc-level" data-key="lcLevel">
+              <option value="100%以下">証拠金維持率 100%以下</option>
+              <option value="50%以下">証拠金維持率 50%以下</option>
+              <option value="その他">その他（約款確認済み）</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-surplus-fund">FXに投入する余剰資金の上限（生活防衛資金と分離）</label><input type="text" id="f-surplus-fund" data-key="surplusFund" placeholder="例：300,000円"></div>
+          <div class="field"><label for="f-max-eff-lev">実効レバレッジ上限ルール（推奨：3〜5倍以下）</label><input type="text" id="f-max-eff-lev" data-key="maxEffLev" placeholder="例：最大5倍まで"></div>
+          <div class="field"><label for="f-risk-pct">1トレードの許容損失率上限（推奨：1〜2%）</label><input type="text" id="f-risk-pct" data-key="riskPct" placeholder="例：2%以内（6,000円）"></div>
+          <div class="field"><label for="f-monthly-dd">月間ドローダウン停止ライン（例：6%ルール）</label><input type="text" id="f-monthly-dd" data-key="monthlyDd" placeholder="例：月-6%で当月取引停止"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 2 -->
+    <section id="sec2" class="section-panel">
+      <div class="card">
+        <h2>2. マイ3軸トレードルール設計書（第5・6・7・8回対応）</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-style">主戦場の時間軸スタイル</label>
+            <select id="f-style" data-key="style">
+              <option value="デイトレード（15分〜4時間足＋日足）">デイトレード（15分〜4時間足＋日足）</option>
+              <option value="スイングトレード（4時間〜日足・週足）">スイングトレード（4時間〜日足・週足）</option>
+              <option value="ポジショントレード（日足〜月足・低倍率）">ポジショントレード（日足〜月足・低倍率）</option>
+            </select>
+          </div>
+          <div class="field"><label for="f-axis1">軸①：相場の方向・状態を決める軸（1つ）</label><input type="text" id="f-axis1" data-key="axis1" placeholder="例：日足ダウ理論の押し安値・戻り高値（実体確定）"></div>
+          <div class="field"><label for="f-axis2">軸②：仕掛ける位置を決める軸（1つ）</label><input type="text" id="f-axis2" data-key="axis2" placeholder="例：4時間足のグランビル押し目②③＋水平線"></div>
+          <div class="field"><label for="f-axis3">軸③：ボラティリティと撤退ラインの基準</label><input type="text" id="f-axis3" data-key="axis3" placeholder="例：ATR(14)×2.0倍でSL計算・IFO注文固定"></div>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
+          <label for="f-entry-cond">具体的なエントリー条件・見送り条件（上位足が逆風なら待機）</label>
+          <textarea id="f-entry-cond" data-key="entryCond" placeholder="例：上位足トレンド方向のみ許可。オシレーター複数重ねやリペイント指標は使わない。"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-ban-rules">絶対禁止事項（ギャン28のルール・三猿金泉秘録）</label>
+          <textarea id="f-ban-rules" data-key="banRules" placeholder="例：1. 設定した逆指値（SL）を不利方向へ絶対に動かさない 2. ナンピン絶対禁止 3. 連敗・大勝後はロット縮小 4. SNSの売買煽りを見ざる・聞かざる・言わざる"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 3 -->
+    <section id="sec3" class="section-panel">
+      <div class="card">
+        <h2>3. 取引時間帯＆回避イベント設定（第4回対応）</h2>
+        <div class="check-grid">
+          <label class="chk-box"><input type="checkbox" data-key="avoidEarlyMorning"><span><strong>早朝5:00〜8:00（オセアニア極薄帯）</strong>はスプレッド急拡大のため原則ノートレード</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="avoidNews"><span><strong>重要経済指標（雇用統計・CPI・FOMC・日銀会合）前後15〜30分</strong>は新規発注を控える</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="checkWedSwap"><span><strong>水曜日のスワップ3倍デー</strong>（木曜早朝持ち越し）とマイナススワップを確認する</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="weekendRule"><span><strong>週末の窓開けリスク</strong>対策（デイトレなら金曜引け前決済／スイングなら低レバ確認）</span></label>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-active-hours">自分の主な取引時間帯（日本時間）</label><input type="text" id="f-active-hours" data-key="activeHours" placeholder="例：21:00〜24:00（ロンドン〜NY重複帯）"></div>
+          <div class="field"><label for="f-pairs">監視通貨ペア（少数に絞る）</label><input type="text" id="f-pairs" data-key="pairs" placeholder="例：USD/JPY、EUR/USD"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 4 -->
+    <section id="sec4" class="section-panel">
+      <div class="card">
+        <h2>4. 事前計画＆トレードジャーナル（第1・3・8回対応）</h2>
+        <div class="kpi-grid" id="journal-kpis">
+          <div class="kpi"><div class="lbl">記録トレード数</div><div class="val" id="kpi-count">0件</div></div>
+          <div class="kpi"><div class="lbl">勝率</div><div class="val" id="kpi-winrate">-</div></div>
+          <div class="kpi"><div class="lbl">合計損益（円）</div><div class="val" id="kpi-pnl">0円</div></div>
+          <div class="kpi"><div class="lbl">2%＆IFOルール遵守率</div><div class="val" id="kpi-rule">-</div></div>
+        </div>
+
+        <div id="journal-list"></div>
+        <button type="button" class="btn no-print" id="btn-add-trade">＋ トレード記録を追加</button>
+      </div>
+    </section>
+
+    <!-- SEC 5 -->
+    <section id="sec5" class="section-panel">
+      <div class="card">
+        <h2>5. 四半期・年末の定期見直し＆2026年税務チェック（第10・12回対応）</h2>
+        <div class="check-grid">
+          <label class="chk-box"><input type="checkbox" data-key="taxReport"><span>年間損益報告書（翌年1月発行）と経費領収書・按分根拠（白色5年/青色7年）を保管</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="taxLine"><span>確定申告要否を確認（会社員20万超／住民税は20万以下も対象・非給与104万/43万）</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="taxFuyou"><span>家族の税法上扶養（合計所得62万円以下）と健保扶養への影響を年末前に確認</span></label>
+          <label class="chk-box"><input type="checkbox" data-key="taxCarry"><span>損失の年は「3年繰越控除」のために毎年連続して確定申告を提出する</span></label>
+        </div>
+
+        <div id="review-list"></div>
+        <button type="button" class="btn no-print" id="btn-add-review">＋ 定期見直し履歴を追加</button>
+      </div>
+    </section>
+
+    <!-- SEC 6 -->
+    <section id="sec6" class="section-panel">
+      <div class="card">
+        <h2>6. デスク掲示用「トレード前 絶対ルールカード」（自動反映）</h2>
+        <p class="no-print">セクション1〜3の入力内容が自動反映されます。「🪪 トレード前ルールカードだけ印刷」ボタンで、モニター横に貼れるカード（A4に2枚）を印刷できます。</p>
+        <div class="rule-cards-wrap" id="rule-cards-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ※入力内容はすべてお使いのブラウザ（localStorage）にのみ保存され、外部サーバーへ送信されません。ブラウザのキャッシュ削除等に備え、定期的に「💾 バックアップ保存（JSON）」をご利用ください（2026年12月基準）。
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'fx_shikaku_trade_note_v1';
+
+    const DEFAULT_STATE = {
+      fields: {
+        traderName: '',
+        brokerName: '',
+        fsaDate: '',
+        capitalRatio: '',
+        lcLevel: '100%以下',
+        surplusFund: '',
+        maxEffLev: '5倍以下（推奨3〜5倍）',
+        riskPct: '2%以内',
+        monthlyDd: '月-6%で当月取引停止',
+        style: 'デイトレード（15分〜4時間足＋日足）',
+        axis1: '',
+        axis2: '',
+        axis3: '',
+        entryCond: '',
+        banRules: '1. 設定した逆指値（SL）を不利方向へ動かさない\n2. ナンピン絶対禁止\n3. 連敗・大勝後はロット縮小\n4. SNSの煽りを見ざる・聞かざる・言わざる',
+        activeHours: '21:00〜24:00（ロンドン〜NY重複帯）',
+        pairs: 'USD/JPY、EUR/USD'
+      },
+      checks: {
+        avoidEarlyMorning: true,
+        avoidNews: true,
+        checkWedSwap: true,
+        weekendRule: true,
+        taxReport: false,
+        taxLine: false,
+        taxFuyou: false,
+        taxCarry: false
+      },
+      trades: [
+        {
+          date: '',
+          pair: 'USD/JPY',
+          side: '買い',
+          reason: 'サンプル：日足上昇ダウ＋4H押し目②、ATR(14)=25pips→SL50pips',
+          rr: '2.0',
+          pnlJpy: '',
+          ruleOk: true,
+          emotion: 'IFO固定済み。焦りなし。'
+        }
+      ],
+      reviews: [
+        {
+          date: '',
+          note: 'サンプル：2%ルール遵守と口座維持状況・金利動向を点検。'
+        }
+      ]
+    };
+
+    function $(id) { return document.getElementById(id); }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          fields: { ...DEFAULT_STATE.fields, ...(parsed.fields || {}) },
+          checks: { ...DEFAULT_STATE.checks, ...(parsed.checks || {}) },
+          trades: Array.isArray(parsed.trades) ? parsed.trades : structuredClone(DEFAULT_STATE.trades),
+          reviews: Array.isArray(parsed.reviews) ? parsed.reviews : structuredClone(DEFAULT_STATE.reviews)
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date();
+        $('save-status').textContent = `保存済み（${now.toLocaleTimeString('ja-JP')}）`;
+      } catch (e) {
+        $('save-status').textContent = '保存エラー';
+      }
+      renderRuleCards();
+    }
+
+    function bindStaticInputs() {
+      document.querySelectorAll('[data-key]').forEach((el) => {
+        const key = el.getAttribute('data-key');
+        if (el.type === 'checkbox') {
+          el.checked = Boolean(state.checks[key]);
+          el.addEventListener('change', () => {
+            state.checks[key] = el.checked;
+            saveState();
+          });
+        } else {
+          el.value = state.fields[key] ?? '';
+          const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(evt, () => {
+            state.fields[key] = el.value;
+            saveState();
+          });
+        }
+      });
+    }
+
+    function updateJournalKpis() {
+      const validTrades = state.trades.filter((t) => t.pnlJpy !== '' && !Number.isNaN(Number(t.pnlJpy)));
+      const totalCount = state.trades.length;
+      const wins = validTrades.filter((t) => Number(t.pnlJpy) > 0).length;
+      const sumPnl = validTrades.reduce((acc, t) => acc + Number(t.pnlJpy), 0);
+      const ruleOkCount = state.trades.filter((t) => t.ruleOk).length;
+
+      $('kpi-count').textContent = `${totalCount}件（損益入力 ${validTrades.length}件）`;
+      $('kpi-winrate').textContent = validTrades.length > 0 ? `${Math.round((wins / validTrades.length) * 100)}%` : '-';
+      $('kpi-pnl').textContent = `${sumPnl >= 0 ? '+' : ''}${sumPnl.toLocaleString()}円`;
+      $('kpi-rule').textContent = totalCount > 0 ? `${Math.round((ruleOkCount / totalCount) * 100)}%` : '-';
+    }
+
+    function renderTrades() {
+      const list = $('journal-list');
+      list.innerHTML = '';
+      state.trades.forEach((t, idx) => {
+        const card = document.createElement('div');
+        card.className = 'row-card';
+        card.innerHTML = `
+          <div class="row-head">
+            <span>トレード #${idx + 1}</span>
+            <button type="button" class="btn btn-danger btn-sm no-print" data-del-trade="${idx}">削除</button>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>日付</label><input type="date" data-t-idx="${idx}" data-t-prop="date" value="${escapeHtml(t.date)}"></div>
+            <div class="field"><label>通貨ペア</label><input type="text" data-t-idx="${idx}" data-t-prop="pair" value="${escapeHtml(t.pair)}" placeholder="USD/JPY"></div>
+            <div class="field"><label>売買</label>
+              <select data-t-idx="${idx}" data-t-prop="side">
+                <option value="買い" ${t.side === '買い' ? 'selected' : ''}>買い</option>
+                <option value="売り" ${t.side === '売り' ? 'selected' : ''}>売り</option>
+              </select>
+            </div>
+            <div class="field"><label>事前予定RR比</label><input type="text" data-t-idx="${idx}" data-t-prop="rr" value="${escapeHtml(t.rr)}" placeholder="例：2.0"></div>
+            <div class="field"><label>確定損益（円）</label><input type="number" data-t-idx="${idx}" data-t-prop="pnlJpy" value="${escapeHtml(t.pnlJpy)}" placeholder="例：12000 または -6000"></div>
+            <div class="field"><label>2%＆IFOルール遵守</label>
+              <label class="chk-box" style="margin-top:0;"><input type="checkbox" data-t-idx="${idx}" data-t-prop="ruleOk" ${t.ruleOk ? 'checked' : ''}><span>損切り動かさず遵守</span></label>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>エントリー根拠（3軸・ATR・SL幅）</label><input type="text" data-t-idx="${idx}" data-t-prop="reason" value="${escapeHtml(t.reason)}"></div>
+            <div class="field"><label>感情・振り返りメモ</label><input type="text" data-t-idx="${idx}" data-t-prop="emotion" value="${escapeHtml(t.emotion)}"></div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll('[data-t-idx]').forEach((el) => {
+        const idx = Number(el.getAttribute('data-t-idx'));
+        const prop = el.getAttribute('data-t-prop');
+        const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(evt, () => {
+          state.trades[idx][prop] = el.type === 'checkbox' ? el.checked : el.value;
+          updateJournalKpis();
+          saveState();
+        });
+      });
+
+      list.querySelectorAll('[data-del-trade]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-trade'));
+          state.trades.splice(idx, 1);
+          renderTrades();
+          saveState();
+        });
+      });
+
+      updateJournalKpis();
+    }
+
+    function renderReviews() {
+      const list = $('review-list');
+      list.innerHTML = '';
+      state.reviews.forEach((r, idx) => {
+        const card = document.createElement('div');
+        card.className = 'row-card';
+        card.innerHTML = `
+          <div class="row-head">
+            <span>点検記録 #${idx + 1}</span>
+            <button type="button" class="btn btn-danger btn-sm no-print" data-del-review="${idx}">削除</button>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>実施日</label><input type="date" data-r-idx="${idx}" data-r-prop="date" value="${escapeHtml(r.date)}"></div>
+            <div class="field"><label>点検結果・改善点（金利動向・ルール遵守・税務）</label><input type="text" data-r-idx="${idx}" data-r-prop="note" value="${escapeHtml(r.note)}"></div>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+
+      list.querySelectorAll('[data-r-idx]').forEach((el) => {
+        const idx = Number(el.getAttribute('data-r-idx'));
+        const prop = el.getAttribute('data-r-prop');
+        el.addEventListener('input', () => {
+          state.reviews[idx][prop] = el.value;
+          saveState();
+        });
+      });
+
+      list.querySelectorAll('[data-del-review]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-del-review'));
+          state.reviews.splice(idx, 1);
+          renderReviews();
+          saveState();
+        });
+      });
+    }
+
+    function renderRuleCards() {
+      const f = state.fields;
+      const cardHtml = (copyLabel) => `
+        <div class="rule-card-sheet">
+          <h3><span>トレード前 絶対ルールカード</span><span>${escapeHtml(copyLabel)}</span></h3>
+          <div class="rule-line"><strong>トレーダー／業者：</strong>${escapeHtml(f.traderName || '未設定')} ／ ${escapeHtml(f.brokerName || '国内登録業者')}</div>
+          <div class="rule-line"><strong>実効レバ＆リスク上限：</strong>${escapeHtml(f.maxEffLev || '5倍以下')} ／ 1回 ${escapeHtml(f.riskPct || '2%以内')}</div>
+          <div class="rule-line"><strong>月次停止ライン：</strong>${escapeHtml(f.monthlyDd || '月-6%で取引停止')}</div>
+          <div class="rule-line"><strong>時間軸・通貨：</strong>${escapeHtml(f.style)}（${escapeHtml(f.pairs || '未設定')}）</div>
+          <div class="rule-line"><strong>軸① 方向・状態：</strong>${escapeHtml(f.axis1 || '未設定')}</div>
+          <div class="rule-line"><strong>軸② 仕掛け位置：</strong>${escapeHtml(f.axis2 || '未設定')}</div>
+          <div class="rule-line"><strong>軸③ 撤退基準：</strong>${escapeHtml(f.axis3 || 'ATR連動SL・IFO注文固定')}</div>
+          <div class="rule-line"><strong>回避設定：</strong>早朝5〜8時回避(${state.checks.avoidEarlyMorning ? 'ON' : 'OFF'})・指標前後回避(${state.checks.avoidNews ? 'ON' : 'OFF'})</div>
+          <div class="rule-line" style="white-space:pre-line; background:#fef2f2; padding:7px; border-radius:6px; margin-top:8px;"><strong>【絶対禁止事項】</strong><br>${escapeHtml(f.banRules || 'SL移動禁止・ナンピン禁止')}</div>
+        </div>
+      `;
+      $('rule-cards-container').innerHTML = cardHtml('デスク掲示用') + cardHtml('携帯・予備用');
+    }
+
+    // セクション切替
+    document.querySelectorAll('.sec-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-sec');
+        document.querySelectorAll('.sec-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.section-panel').forEach((p) => p.classList.toggle('active', p.id === target));
+      });
+    });
+
+    $('btn-add-trade').addEventListener('click', () => {
+      state.trades.push({ date: '', pair: 'USD/JPY', side: '買い', reason: '', rr: '2.0', pnlJpy: '', ruleOk: true, emotion: '' });
+      renderTrades();
+      saveState();
+    });
+
+    $('btn-add-review').addEventListener('click', () => {
+      state.reviews.push({ date: '', note: '' });
+      renderReviews();
+      saveState();
+    });
+
+    $('btn-print-all').addEventListener('click', () => {
+      document.body.classList.remove('print-card-only');
+      window.print();
+    });
+
+    $('btn-print-card').addEventListener('click', () => {
+      renderRuleCards();
+      document.body.classList.add('print-card-only');
+      window.print();
+      setTimeout(() => document.body.classList.remove('print-card-only'), 500);
+    });
+
+    $('btn-export-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `fx-trade-note-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
+
+    $('btn-import-json').addEventListener('click', () => $('import-file').click());
+
+    $('import-file').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = {
+            fields: { ...DEFAULT_STATE.fields, ...(parsed.fields || {}) },
+            checks: { ...DEFAULT_STATE.checks, ...(parsed.checks || {}) },
+            trades: Array.isArray(parsed.trades) ? parsed.trades : [],
+            reviews: Array.isArray(parsed.reviews) ? parsed.reviews : []
+          };
+          bindStaticInputs();
+          renderTrades();
+          renderReviews();
+          saveState();
+          alert('バックアップを読み込みました。');
+        } catch (err) {
+          alert('JSONファイルの読み込みに失敗しました。');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    $('btn-clear-all').addEventListener('click', () => {
+      if (!confirm('保存されているルール・ジャーナル帳の内容をすべて初期化しますか？')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      bindStaticInputs();
+      renderTrades();
+      renderReviews();
+      renderRuleCards();
+      $('save-status').textContent = '初期化しました';
+    });
+
+    bindStaticInputs();
+    renderTrades();
+    renderReviews();
+    renderRuleCards();
+  </script>
+</body>
+</html>
